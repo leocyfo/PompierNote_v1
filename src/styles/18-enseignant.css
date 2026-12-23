@@ -1,0 +1,93 @@
+/* Espace enseignant : même allure que l’espace élève (27-eleve-styles.js). Bandeau marine en haut (marque, date, nom,
+   avatar), onglets dessous ; l’onglet ouvert est rouge. Les pages restent celles du site. Sur téléphone, la barre
+   d’onglets du bas (20-mobile.css) reste. La classe mode-ens est posée par renderSide (23-cadre.js). */
+.ens-date{display:none}
+@media (min-width:761px){
+  html.mode-ens{--ens-marine:#0E1A2B;--ens-marine-2:#162539;--ens-sur:#E9EEF5;--ens-sur-2:#B9C4D3;--ens-sur-3:#8D9AAE;--ens-gout:clamp(16px,3vw,40px)}
+  html.mode-ens body{background:#F3F5F8}
+  html.mode-ens .app,html.mode-ens .app.side-mini{display:block}
+  html.mode-ens .sidebar,html.mode-ens .side-mini .sidebar{position:sticky;top:0;z-index:19;height:auto;overflow:visible;display:flex;flex-direction:row;flex-wrap:wrap;min-width:0;align-items:center;gap:0 12px;padding:0 var(--ens-gout);background:var(--ens-marine);color:var(--ens-sur);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+  html.mode-ens .brand{width:auto;flex:none;padding:12px 0;gap:10px}
+  html.mode-ens .brand-icon{width:34px;height:34px}
+  html.mode-ens .brand .bn{font:700 1.25rem/1 "Barlow Condensed",Inter,sans-serif;letter-spacing:.01em}
+  html.mode-ens .brand small{margin-top:3px;color:var(--ens-sur-3);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+  html.mode-ens .ws-label{display:inline-flex;align-self:center;margin:0;background:var(--ens-marine-2);color:var(--ens-sur-2)}
+  html.mode-ens .ens-date{display:block;margin-left:auto;color:var(--ens-sur-2);font-size:.875rem;white-space:nowrap}
+  html.mode-ens .ens-date[hidden]{display:none}
+  html.mode-ens .side-search{width:auto;margin:0;flex:none}
+  html.mode-ens #side-toggle,html.mode-ens .nav-bulle,html.mode-ens .nav-sec{display:none!important}
+  html.mode-ens .lang-slot{padding:0}
+  html.mode-ens .person{order:5;border:0;padding:0;font-size:.875rem}
+  html.mode-ens .person-btn{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;border:0;background:none;color:#FFFFFF;padding:0;cursor:pointer}
+  html.mode-ens .person .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#C62F2A!important;color:#FFFFFF;font:700 .9375rem "Barlow Condensed",Inter,sans-serif}
+  html.mode-ens .person b{font-size:.9375rem;color:#FFFFFF;white-space:nowrap}
+  html.mode-ens .person .pinfo{display:block;max-width:none;overflow:visible}
+  html.mode-ens .side-mini .brand{justify-content:flex-start}
+  html.mode-ens .side-mini .brand-t,html.mode-ens .side-mini .ws-label{display:block}
+  html.mode-ens .person small{display:none}
+  html.mode-ens .sidebar .side-toggle.side-out{order:6;position:static;width:auto;margin:0;padding:8px;border:1px solid rgba(255,255,255,.14);color:var(--ens-sur-2)}
+  html.mode-ens .sidebar .side-toggle.side-out>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.mode-ens .nav{order:10;flex:1 0 100%;min-width:0;max-width:100%;flex-direction:row;flex-wrap:nowrap;gap:2px;padding:2px 0 10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ens-marine-2) transparent}
+  html.mode-ens .nav li{flex:none}
+  html.mode-ens .nav button,html.mode-ens .side-mini .nav button{width:auto;height:40px;padding:0 11px;gap:7px;justify-content:flex-start;border-radius:10px;color:var(--ens-sur-2);font-size:.890625rem;font-weight:600;white-space:nowrap}
+  html.mode-ens .nav button>span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  html.mode-ens .nav button:hover{background:var(--ens-marine-2);color:#FFFFFF}
+  html.mode-ens .nav button[aria-current="page"]{background:#C62F2A;color:#FFFFFF;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+  html.mode-ens .nav .nav-todo,html.mode-ens .side-mini .nav .nav-todo{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:0;padding:0 6px;border-radius:999px;background:#C62F2A;color:#FFFFFF;font-size:.75rem;font-weight:700}
+  html.mode-ens .nav button[aria-current="page"] .nav-todo{background:#FFFFFF;color:#9F2420}
+  html.mode-ens .content{padding:6px var(--ens-gout) 40px;gap:20px}
+  html.mode-ens .person{flex:none}
+  html.mode-ens .person .pinfo b{overflow:visible;text-overflow:clip}
+  /* « Mon profil » s’ouvre par l’avatar, comme « Moi » chez l’élève : un onglet de moins */
+  html.mode-ens .nav li:has(#nav-profil){display:none}
+  html.mode-ens .lang-sw{background:transparent;border-color:rgba(255,255,255,.18)}
+  html.mode-ens .lang-sw button{color:var(--ens-sur-2)}
+  html.mode-ens .lang-sw button[aria-pressed=true]{background:#C62F2A;color:#FFFFFF}
+  html.mode-ens .side-search{background:transparent;border-color:rgba(255,255,255,.14);color:var(--ens-sur-2)}
+  html.mode-ens .page-heading{margin:0;padding:18px 0 2px;background:none;border:0;min-height:0}
+  html.mode-ens .page-heading h1{font:700 2.25rem/1.05 "Barlow Condensed",Inter,sans-serif;letter-spacing:.005em}
+  html.mode-ens #main h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+}
+/* écran moyen : une seule rangée d’onglets de même largeur, l’icône au-dessus du nom (comme la barre de l’élève) */
+@media (min-width:761px) and (max-width:1239px){
+  html.mode-ens .nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;overflow:visible;padding:4px 0 10px}
+  html.mode-ens .nav li{min-width:0}
+  html.mode-ens .nav button,html.mode-ens .side-mini .nav button{position:relative;width:100%;height:auto;min-height:54px;flex-direction:column;justify-content:center;gap:4px;padding:7px 4px;font-size:.75rem;line-height:1.15;text-align:center;white-space:normal}
+  html.mode-ens .nav button>span{display:block;max-width:100%;overflow-wrap:normal;hyphens:none}
+  html.mode-ens .nav .nav-todo,html.mode-ens .side-mini .nav .nav-todo{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;font-size:.75rem}
+  html.mode-ens .ws-label,html.mode-ens .side-mini .ws-label{display:none}
+  html.mode-ens .side-search{margin-left:auto}
+  html.mode-ens .person{display:flex}
+}
+@media (min-width:761px) and (max-width:1100px){html.mode-ens .ens-date,html.mode-ens .person .pinfo{display:none}}
+@media (min-width:761px) and (max-width:900px){html.mode-ens .side-search>span,html.mode-ens .side-search kbd{display:none}}
+@media (min-width:761px){html.mode-ens .lang-slot{margin-right:4px}html.mode-ens .lang-slot,html.mode-ens .person{flex:none}}
+html.mode-ens .person .pinfo{margin-right:2px;flex:none}html.mode-ens .person-btn{width:auto;margin:0;padding:4px}html.mode-ens .person .av{margin:0;flex:none}
+/* page à sections (Matériel) : plus d’entrées que d’onglets, elles passent sur deux rangées sans être coupées */
+@media (min-width:1240px){html.mode-ens .nav:has(.nav-back){flex-wrap:wrap;overflow:visible;row-gap:4px}}
+@media (min-width:761px) and (max-width:1239px){html.mode-ens .nav:has(.nav-back){grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* pages réunies sous un onglet (Examens | Évaluations) : le titre en grand, puis des onglets soulignés sur toute la largeur ;
+   la page ouverte a un trait rouge. Les outils de la page viennent dessous. */
+html.mode-ens #heading.has-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+html.mode-ens #heading.has-tabs .ph-t,html.mode-ens #heading.has-tabs .ph-row{display:contents}
+html.mode-ens #heading.has-tabs h1{position:static;order:1;flex:1 1 0;width:auto;height:auto;min-width:0;overflow:visible;clip:auto;white-space:normal}
+html.mode-ens #heading.has-tabs .head-side{order:2;flex:none}
+html.mode-ens #heading.has-tabs .pg-tabs{order:3;flex:1 0 100%;display:flex;flex-wrap:nowrap;gap:4px 28px;padding:0;background:none;border-radius:0;box-shadow:inset 0 -1px 0 var(--line-strong)}
+html.mode-ens #heading.has-tabs .ph-tools{order:4;flex:1 0 100%;margin-top:8px}
+html.mode-ens #heading.has-tabs .pg-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-size:1rem;font-weight:600;white-space:nowrap}
+html.mode-ens #heading.has-tabs .pg-tabs button:hover{color:var(--ink);border-bottom-color:var(--line-strong)}
+html.mode-ens #heading.has-tabs .pg-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:#C62F2A}
+html.mode-ens #heading.has-tabs .pg-tabs button[aria-pressed="true"] .ic{color:#C62F2A}
+html.mode-ens #heading.has-tabs .pg-tabs .ic{width:18px;height:18px;flex:none}
+html.mode-ens .pg-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#C62F2A;color:#FFFFFF;font-size:.75rem;font-style:normal;font-weight:700}
+@media (max-width:760px){
+  html.mode-ens #heading.has-tabs .pg-tabs{gap:0}
+  html.mode-ens #heading.has-tabs .pg-tabs button{flex:1 1 auto;justify-content:center;gap:6px;padding:0 4px;font-size:.875rem}
+  html.mode-ens #heading.has-tabs .pg-tabs .ic{width:16px;height:16px}
+}
+/* sections de l’onglet ouvert (Examens et évaluations) : une rangée de boutons, toutes visibles */
+html.mode-ens #heading.has-tabs .pg-sec{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pg-sec button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:.875rem;font-weight:600;white-space:nowrap}
+.pg-sec button:hover{border-color:var(--muted);color:var(--ink)}
+.pg-sec button[aria-pressed="true"]{background:#0E1A2B;border-color:#0E1A2B;color:#FFFFFF}
+@media (max-width:760px){.pg-sec button{min-height:44px}}

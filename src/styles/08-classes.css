@@ -1,0 +1,58 @@
+/* Classes : cartes */
+.cl-list{container-type:inline-size;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cl-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 64px minmax(0,1fr) minmax(0,.9fr) 124px 132px;align-items:center;column-gap:18px}
+.cl-hd{padding:8px 18px;background:var(--head);border-bottom:1px solid var(--line);color:var(--head-ink);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.cl-hd .n{text-align:center}
+.cl-row{padding:10px 18px;border-top:1px solid var(--line-2);cursor:pointer;transition:background-color .12s}
+.cl-hd+.cl-row{border-top:0}
+.cl-row:hover{background:var(--surface-2)}
+.cl-row:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.cl-c{display:flex;align-items:center;gap:12px;min-width:0}
+.cl-num{width:40px;height:40px;border-radius:var(--r);background:var(--role);color:#FFFFFF;display:grid;place-items:center;flex:none;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.cl-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cl-name b{font-size:.96875rem;line-height:1.2;color:var(--ink);white-space:nowrap}
+.cl-name small{font-size:.8125rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-prin{display:flex;align-items:center;gap:10px;min-width:0;cursor:default}
+.cl-prin .av{width:30px;height:30px;font-size:.75rem}
+.cl-prin .av.none{background:var(--off-bg);color:var(--off)}
+.cl-prin select{flex:1 1 0;min-width:0;width:auto;min-height:36px;font-size:.9375rem;font-weight:700;color:var(--ink);border:1px solid transparent;border-radius:var(--r-sm);background-color:transparent;padding:0 20px 0 6px;margin-left:-6px;cursor:pointer;text-overflow:ellipsis}
+.cl-prin select:hover,.cl-prin select:focus{border-color:var(--line-strong);background-color:var(--surface)}
+.cl-prin b{font-size:.9375rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-prin .none-t{color:var(--muted);font-weight:400}
+.cl-n{text-align:center;font-size:1.25rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cl-n.zero{color:var(--muted)}
+.cl-big{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cl-big b{font-size:1.25rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.cl-big .meter{margin:0;height:8px}
+.cl-big.ok b{color:var(--ok)}.cl-big.warn b{color:var(--warn)}.cl-big.bad b{color:var(--bad)}
+.cl-big .none{color:var(--muted);font-weight:400}
+.cl-st .chip{font-size:.8125rem;padding:5px 10px;border-radius:var(--r-sm)}
+.cl-go{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.cl-go>.ic{width:18px;height:18px;color:var(--muted);flex:none}
+.cl-row [data-l]::before{display:none}
+.cl-basis{font-size:.75rem;color:var(--muted);white-space:nowrap}
+/* largeur moyenne : l’avancement se retire et le bouton Horaire devient une icône */
+@container (max-width:1180px){
+  .cl-cols{grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 64px minmax(0,1fr) 124px 44px}
+  .cl-adv,.cl-go-t,.cl-go>.ic{display:none}
+  .cl-go .btn{padding-inline:9px}
+}
+/* petit écran : chaque classe devient une carte */
+@container (max-width:880px){
+  .cl-hd{display:none}
+  .cl-cols{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "p p" "n s" "r a" "go go";row-gap:14px}
+  .cl-c{grid-area:c}.cl-prin{grid-area:p;flex-wrap:wrap;row-gap:6px}.cl-n{grid-area:n;text-align:left}.cl-st{grid-area:s}.cl-rate{grid-area:r}.cl-adv{grid-area:a;display:flex}.cl-go{grid-area:go;justify-content:space-between}
+  .cl-go-t,.cl-go>.ic{display:inline}
+  .cl-go .btn{padding-inline:12px}
+  /* libellés en petit devant la valeur, comme les cartes de l’affichage Cartes */
+  .cl-row [data-l]::before{content:attr(data-l);display:inline;font-size:.78125rem;font-weight:400;color:var(--muted)}
+  .cl-prin[data-l]::before{content:"Principal"}
+  .cl-st[data-l]::before{display:none}
+  .cl-n{display:flex;align-items:baseline;gap:5px;font-size:.9375rem}
+  .cl-big{flex-flow:row wrap;align-items:baseline;gap:4px 5px}
+  .cl-big b{font-size:.9375rem}
+  .cl-big[data-l]::before{flex:none}
+  .cl-big .meter{flex-basis:100%;height:5px}
+  .cl-basis{flex-basis:100%;font-size:.75rem}
+}
+.cl-add{margin-bottom:0}

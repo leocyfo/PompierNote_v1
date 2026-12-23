@@ -1,0 +1,13 @@
+{
+ "Cette page n’a pas pu s’afficher": "This page could not be displayed",
+ "Le reste du site fonctionne. Rechargez la page ; si cela continue, avisez l’administration.": "The rest of the site works. Reload the page; if this continues, tell the administration.",
+ "Cette section n’a pas pu s’afficher.": "This section could not be displayed.",
+ "Cette action n’a pas pu se terminer.": "This action could not be completed.",
+ "Choisissez la fiche.": "Choose the record.",
+ "Choisir…": "Choose…",
+ "@T : @T2 ce jour-là.": "@T: @T2 that day.",
+ "hors service": "out of service",
+ "en maintenance": "under maintenance",
+ "@T est déjà pris par @T2 en avant-midi.": "@T is already taken by @T2 in the morning.",
+ "@T est déjà pris par @T2 en après-midi.": "@T is already taken by @T2 in the afternoon."
+}

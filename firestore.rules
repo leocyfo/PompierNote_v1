@@ -1,0 +1,133 @@
+rules_version = '2';
+// PompierNote : qui peut lire et modifier quoi.
+// À coller dans la console Firebase : Firestore Database → Règles → Publier.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ownerDoc() { return /databases/$(database)/documents/config/proprietaire; }
+    function isOwner() { return signedIn() && exists(ownerDoc()) && get(ownerDoc()).data.uid == request.auth.uid; }
+    function acctDoc() { return /databases/$(database)/documents/comptes/$(request.auth.uid); }
+    function hasAcct() { return signedIn() && exists(acctDoc()); }
+    function role() { return hasAcct() ? get(acctDoc()).data.role : ''; }
+    function isAdmin() { return isOwner() || role() == 'admin'; }
+    function isStaff() { return isAdmin() || role() == 'teacher'; }
+    // Un compte élève n’est membre que tant que sa fiche existe : un élève retiré perd l’accès, même si son compte reste.
+    function member() { return isOwner() || (hasAcct() && (role() == 'admin' || role() == 'teacher'
+      || (role() == 'student' && exists(/databases/$(database)/documents/eleves/$(myRef()))))); }
+    function self(uid) { return signedIn() && request.auth.uid == uid; }
+    function myRef() { return hasAcct() ? get(acctDoc()).data.ref : ''; }
+    function isTeacher() { return role() == 'teacher'; }
+
+    // Courriel de la personne qui fait la première installation : REMPLACEZ-LE avant de publier les règles.
+    // Sans ça, n'importe qui arrivé sur le site avant vous pourrait devenir administrateur.
+    function courrielInstallation() { return 'courriel-de-l-administration@exemple.ca'; }
+    // Le premier compte créé, avec ce courriel, devient le propriétaire (administrateur) ; ensuite, plus personne.
+    match /config/proprietaire {
+      allow read: if true;
+      allow create: if signedIn() && !exists(ownerDoc()) && request.resource.data.uid == request.auth.uid
+        && request.auth.token.email.lower() == courrielInstallation().lower();
+      allow update, delete: if false;
+    }
+    // Un enseignant ajoute une épreuve physique (formation.physique) sans toucher au reste : les épreuves d’avant y sont toutes
+    function formationDe(d) { return d.get('formation', {}); }
+    function epreuveAjoutee(avant, apres) {
+      return apres.diff(avant).affectedKeys().hasOnly(['formation'])
+        && formationDe(apres).diff(formationDe(avant)).affectedKeys().hasOnly(['physique'])
+        && formationDe(apres).physique is list && formationDe(apres).physique.size() <= 60
+        && formationDe(apres).physique.hasAll(formationDe(avant).get('physique', []));
+    }
+    match /config/ecole {
+      allow read: if member();
+      allow write: if isAdmin();
+      allow update: if isTeacher() && resource.data.get('perms', {}).get('grilles', true) != false && epreuveAjoutee(resource.data, request.resource.data);
+    }
+
+    match /groupes/{id} { allow read: if member(); allow write: if isAdmin(); }
+    match /cours/{id} { allow read: if member(); allow write: if isAdmin(); }
+    match /enseignants/{id} { allow read: if member(); allow write: if isAdmin(); }
+    match /profs-absents/{id} { allow read: if member(); allow write: if isAdmin(); }
+    match /examens/{id} { allow read: if member(); allow write: if isStaff(); }
+
+    // Listes d’élèves et présences : enseignants et administration seulement
+    match /eleves/{id} { allow read: if isStaff(); allow write: if isAdmin(); }
+    match /presences/{id} { allow read, write: if isStaff(); }
+    // Copie des présences de chaque élève (son espace élève) : le personnel l’écrit avec chaque feuille ; l’élève lit la sienne
+    match /presences-eleves/{eid} { allow read: if isStaff() || (role() == 'student' && eid == myRef()); allow write: if isStaff(); }
+
+    // Dossiers et présences du personnel : administration seulement
+    match /dossiers-personnel/{id} { allow read, write: if isAdmin(); }
+    match /presences-personnel/{id} { allow read, write: if isAdmin(); }
+
+    // Affectation des enseignants : chaque enseignant postule (statut « attente ») et retire sa propre candidature ;
+    // l’administration approuve, refuse ou retire.
+    match /candidatures/{id} {
+      function statutPermis() { return request.resource.data.statut == 'attente'
+        || (request.resource.data.statut == 'approuve' && get(/databases/$(database)/documents/config/ecole).data.get('perms', {}).get('auto', false) == true); }
+      allow read: if isStaff();
+      allow create: if isAdmin() || (isTeacher() && request.resource.data.enseignant == myRef() && statutPermis());
+      // jamais la candidature d’un collègue : le document modifié doit déjà être la sienne
+      allow update: if isAdmin() || (isTeacher() && resource.data.enseignant == myRef() && request.resource.data.enseignant == myRef() && statutPermis());
+      allow delete: if isAdmin() || (isTeacher() && resource.data.enseignant == myRef() && resource.data.statut == 'attente');
+    }
+    // Demandes de remplacement : l’enseignant attribué envoie ou annule la sienne
+    match /remplacements/{id} {
+      allow read: if isStaff();
+      allow create: if isAdmin() || (isTeacher() && request.resource.data.enseignant == myRef());
+      allow update: if isAdmin() || (isTeacher() && resource.data.enseignant == myRef() && request.resource.data.enseignant == myRef());
+      allow delete: if isAdmin() || (isTeacher() && resource.data.enseignant == myRef());
+    }
+    // Disponibilités : chaque enseignant écrit les siennes
+    match /disponibilites/{tid} {
+      allow read: if isStaff();
+      allow write: if isAdmin() || (isTeacher() && tid == myRef());
+    }
+
+    // Historique : chaque compte (administration, enseignant, élève, candidat) inscrit ce qu’il fait dans
+    // SON document du jour, journal/<AAAA-MM-JJ>_<uid> : l’uid dans le nom prouve qui l’a écrit. Seulement des ajouts :
+    // personne, l’administration comprise, ne modifie ni n’efface une entrée. Seule l’administration lit ; seul le
+    // propriétaire de l’installation peut supprimer un ancien jour (ménage de la base).
+    function jrMien(id) { return signedIn() && id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_' + request.auth.uid + '$'); }
+    function jrAjout() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ev'])
+        && request.resource.data.ev.diff(resource.data.ev).changedKeys().size() == 0
+        && request.resource.data.ev.diff(resource.data.ev).removedKeys().size() == 0
+        && request.resource.data.ev.size() <= 3000; }
+    match /journal/{id} {
+      allow read: if isAdmin();
+      allow create: if jrMien(id) && request.resource.data.keys().hasOnly(['jour','uid','ev'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.jour == id.split('_')[0]
+        && request.resource.data.ev.size() <= 3000;
+      allow update: if jrMien(id) && jrAjout();
+      allow delete: if isOwner();
+      // anciens documents partagés (AAAA-MM-JJ ou AAAA-MM, sans uid) : le personnel n’y fait plus que des ajouts
+      allow update: if !id.matches('.*_.*') && isStaff() && jrAjout();
+    }
+
+    match /presences-qr/{id} {
+      allow read: if isStaff();
+      allow create: if role() == 'student' && request.resource.data.eleve == myRef();
+      // un deuxième scan du même code réécrit le même signalement : permis, mais seulement le sien
+      allow update: if role() == 'student' && resource.data.eleve == myRef() && request.resource.data.eleve == myRef();
+      allow delete: if isAdmin();
+    }
+
+    // Coordonnées publiques et responsable de la confidentialité : lisibles par tous, écrites par l’administration
+    match /config/public { allow read: if true; allow write: if isAdmin(); }
+    // Registre des incidents de confidentialité : administration seulement
+    match /incidents-confidentialite/{id} { allow read, write: if isAdmin(); }
+    // Comptes : chacun lit le sien ; l’administration les gère tous
+    match /comptes/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow write: if isAdmin();
+    }
+    // Demandes de compte : chacun envoie la sienne ; l’administration l’approuve ou la refuse
+    // (sans compte encore, avec le courriel de sa connexion, et jamais pour remplacer une demande déjà approuvée)
+    match /demandes/{uid} {
+      allow read: if isAdmin() || self(uid);
+      allow create: if isAdmin() || (self(uid) && !hasAcct() && request.resource.data.statut == 'en attente'
+        && request.resource.data.courriel.lower() == request.auth.token.email.lower());
+      allow update: if isAdmin() || (self(uid) && !hasAcct() && request.resource.data.statut == 'en attente'
+        && request.resource.data.courriel.lower() == request.auth.token.email.lower() && resource.data.statut != 'approuvée');
+      allow delete: if isAdmin();
+    }
+  }
+}

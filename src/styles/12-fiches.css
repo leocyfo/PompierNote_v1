@@ -1,0 +1,110 @@
+/* Fiches en pleine page : liste à gauche, fiche à droite */
+.fiche{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.fiche-list{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fiche-list ul{list-style:none;margin:0;padding:4px;overflow-y:auto;flex:1}
+.fl-tools{display:flex;flex-direction:column;gap:6px;padding:10px;border-bottom:1px solid var(--line-2);background:var(--surface-2)}
+.fl-tools .search,.fl-tools select{width:100%;min-height:36px;font-size:.8125rem}
+.fl-item{display:flex;flex-direction:column;gap:2px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-sm);background:none;text-align:left;color:var(--ink)}
+.fl-item:hover{background:var(--surface-2)}
+.fl-item[aria-current="true"]{background:#E8F0FA;box-shadow:inset 3px 0 var(--role)}
+.fl-name{font-weight:700;font-size:.875rem;line-height:1.25}
+.fl-sub{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)}
+.fiche-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fiche-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fiche-nav .grow{flex:1}
+.fiche-head{display:flex;flex-direction:column;gap:0;padding:0}
+.fh-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px}
+.fh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin:0;border-top:1px solid var(--line-2);border-radius:0 0 var(--r) var(--r);background:var(--surface-2)}
+.fh-stats>div{padding:8px 14px;border-left:1px solid var(--line-2);min-width:0}
+.fh-stats>div:first-child{border-left:0}
+.fh-stats dt{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.fh-stats dd{margin:1px 0 0;font-size:1.1875rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fh-stats dd.ok{color:var(--ok)}.fh-stats dd.warn{color:var(--warn)}.fh-stats dd.bad{color:var(--bad)}
+.fiche-tabs{align-self:flex-start}
+.fiche-tabs button{padding:9px 18px;font-size:.875rem}
+.fiche-body{min-width:0}
+.fiche-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
+.fiche-two.wide{grid-template-columns:minmax(0,2fr) minmax(260px,1fr)}
+@media (max-width:900px){.fiche-two.wide{grid-template-columns:1fr}}
+.facts3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fiche .plist{max-height:420px;overflow-y:auto}
+.panel.fiche-head .prof-id h2{margin:0;font-size:1.5rem;font-weight:700;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink)}
+.fiche-act{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.facts .wide{grid-column:1/-1}
+.facts dd a{color:var(--head-ink)}
+.pre{white-space:pre-wrap;font-weight:400}
+.fiche-h3{margin:14px 0 4px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.panel h2+.fiche-h3{margin-top:0}
+.cg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);text-align:left;color:var(--ink)}
+.cg-head:hover{border-color:var(--line-strong)}
+.cg-head .ic{width:16px;height:16px;flex:none;transition:transform .15s}
+.cg-head[aria-expanded="true"] .ic{transform:rotate(90deg)}
+.cg-body{padding:2px 4px 4px 12px}
+.cg-body .muted,.fiche .plist .chip{white-space:nowrap;flex:none}
+@media (prefers-reduced-motion: reduce){.cg-head .ic{transition:none}}
+@media (max-width:980px){.fiche{grid-template-columns:1fr}.fiche-list{display:none}}
+.dem-list{list-style:none;margin:0;padding:0}
+.dem-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:10px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2)}
+.dem-list li:first-child{border-top:0;padding-top:2px}
+.dem-what{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.dem-msg{flex-basis:100%;color:var(--muted);font-size:.8125rem;font-style:italic;overflow-wrap:anywhere}
+.dem-act{display:flex;gap:6px}
+.side-out{margin-top:0}
+@media (max-width:760px){.dem-list li{grid-template-columns:1fr}}
+/* Fiche d’un élève : mêmes panneaux et onglets que les autres fiches */
+.dos.enter{animation:sf-in .22s ease-out backwards}
+@keyframes sf-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fiche-tabs small{margin-left:2px;font-size:.75rem}
+.fh-stats dd small{font-size:.75rem;font-weight:400;color:var(--muted)}
+/* « ‹ 3 sur 52 › » : fiche précédente, fiche suivante */
+.fi-pager{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fi-pager .btn{min-width:34px;justify-content:center;padding-left:6px;padding-right:6px}
+.fiche-body>.xm-h:first-child{margin-top:0}
+/* Renseignements qui manquent : une seule ligne, avec le bouton pour les compléter */
+.fi-miss{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);font-size:.875rem;color:var(--ink-2)}
+.fi-miss.warn{border-color:#F1D39C;background:#FFF8EA}
+.fi-miss.warn b{color:var(--warn)}
+.fi-miss p{flex:1 1 220px;margin:0}
+.fi-miss p>span>span+span::before{content:" · "}
+.fi-miss:first-child,h2+.fi-miss{margin-top:0}
+/* Documents : les pièces du dossier d’admission, cochées quand elles sont reçues */
+.dos-docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:2px 24px}
+.dos-docs .ck{align-items:center}
+.dos-docs .ck span{display:flex;flex-direction:column}
+.dos-docs small{font-size:.75rem;color:var(--ok)}
+.sf-more{position:relative}
+.sf-more>summary{list-style:none;min-width:34px;justify-content:center;font-weight:800;letter-spacing:.08em}
+.sf-more>summary::-webkit-details-marker{display:none}
+.sf-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;min-width:210px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.sf-menu button{padding:8px 10px;border:0;border-radius:var(--r-sm);background:none;text-align:left;font:inherit;font-size:.875rem;color:var(--ink);cursor:pointer}
+.sf-menu button:hover{background:var(--surface-2)}
+@media (prefers-reduced-motion: reduce){.dos.enter{animation:none}}
+@media (max-width:760px){
+  /* en-tête : la photo ou le sigle à côté du nom, et non au-dessus */
+  .fh-top{padding:12px 14px}
+  .fh-top .prof-id{flex:1 1 0;min-width:0}
+  .fh-top :is(.av.lg,.cl-num.lg){width:56px;height:56px;font-size:1.125rem}
+  .fh-top .cl-num.lg{border-radius:12px}
+  .fiche-act{flex-basis:100%;margin-left:0}
+  .fiche-act:not(:has(button,summary)){display:none}
+  .sf-menu{left:0;right:auto}
+  .dos .fh-stats{grid-template-columns:1fr 1fr}
+  .fiche-tabs button{padding:9px 10px}
+  .sf-nav{width:100%}
+  .fi-pager .btn{min-width:44px}
+  /* cibles de 44 px : retirer, champs, locaux, menu « ⋯ » */
+  .fiche .x{width:44px;height:44px}
+  .fiche :is(input:not([type=checkbox]):not([type=file]),.md-rs-b),.sf-menu button{min-height:44px}
+}
+/* Photo de profil : pour l’administration, un clic sur la photo (ou les initiales) en choisit une autre */
+.ph-pick{position:relative;display:inline-flex;flex:none;border-radius:50%;cursor:pointer}
+.ph-pick:hover .av{filter:brightness(.85)}
+.ph-pick:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+.ph-cam{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);box-shadow:var(--shadow-sm)}
+.ph-cam .ic{width:14px;height:14px}
+.ph-row{display:flex;align-items:center;gap:16px;padding:2px 0 8px}
+.ph-row b{font-size:.875rem}
+.ph-row .help{margin:2px 0 6px}
+/* Sigle du cours devant son nom */
+.cc-code{font-weight:700;color:var(--chip-ink,var(--muted))}

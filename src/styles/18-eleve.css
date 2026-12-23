@@ -1,0 +1,8 @@
+/* ---------- Espace élève (27-eleve.js) ----------
+   Ses styles à lui sont dans son ombre (EE_CSS) ; ici, seulement ce qui touche la page : quand l’espace élève est ouvert,
+   le cadre du site (menu, bandeaux, barre du téléphone, fenêtres) laisse toute la place. Les messages (toasts) restent. */
+#ee[hidden]{display:none}
+body.ee-on{background:#F3F5F8}
+body.ee-on>.app,body.ee-on>.skip,body.ee-on>#scrim,body.ee-on>#drawer,body.ee-on>#print-root,
+body.ee-on>#mtabs,body.ee-on>#mmore,body.ee-on>#msub{display:none!important}
+@media print{body.ee-on>*:not(#ee){display:none!important}}

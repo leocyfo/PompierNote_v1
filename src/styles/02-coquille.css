@@ -1,0 +1,197 @@
+/* Coquille : menu marine à gauche, barre de titre blanche en haut, contenu sur fond gris très clair */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh;transition:grid-template-columns .22s ease}
+.app.side-mini{grid-template-columns:60px minmax(0,1fr)}
+@media (prefers-reduced-motion: reduce){.app{transition:none}}
+.sidebar{background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:0 10px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--side-line) transparent}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 4px 12px;color:#FFFFFF;font-weight:800;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2;min-width:0}
+.brand{width:100%;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer;border-radius:var(--r-sm)}
+.brand:hover .bn{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.brand-t{display:block;min-width:0;overflow-wrap:anywhere}
+.brand .bn{white-space:nowrap;font-size:1rem;letter-spacing:-.015em}
+.brand .bn i{font-style:normal;color:#F3A19D}
+.brand small{display:block;margin-top:1px;font-size:.75rem;letter-spacing:0;color:var(--side-muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-icon{width:38px;height:38px;display:grid;place-items:center;flex:none}
+.brand-icon img{width:100%;height:100%;display:block}
+.ws-label{display:inline-flex;align-self:flex-start;margin:0 4px 2px;padding:2px 8px;border-radius:999px;background:var(--side-hover);color:var(--side-soft);letter-spacing:.08em;font-size:.75rem;font-weight:700;text-transform:uppercase}
+.nav{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.nav-sec{padding:12px 10px 3px;color:var(--side-muted);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.nav-sec:first-child{padding-top:8px}
+.nav button{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:0;border-radius:var(--r-sm);background:none;color:var(--side-soft);font-size:.84375rem;font-weight:500;text-align:left}
+.nav button .ic{opacity:.85}
+.nav button:hover{background:var(--side-hover);color:#FFFFFF}
+.nav-todo{margin-left:auto;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.09);color:var(--side-soft);font-size:.75rem;font-style:normal;font-weight:600;white-space:nowrap}
+.side-mini .nav-todo{display:none}
+.nav button[aria-current="page"] .nav-todo{background:rgba(0,0,0,.22);color:#FFFFFF}
+.nav button[aria-current="page"]{background:none;color:#FFFFFF;font-weight:600}
+.nav button[aria-current="page"] .ic{opacity:1;color:#FFFFFF}
+/* Page ouverte : une bulle rouge est derrière son entrée et glisse jusqu’à la page choisie (placée par placeNavBulle).
+   Menu réduit : la bulle a la taille et la forme du logo, derrière l’icône. */
+.nav-bulle{position:absolute;top:0;left:0;opacity:0;pointer-events:none;will-change:transform;border-radius:var(--r-sm);background:var(--accent);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 4px 14px rgba(198,47,42,.38);transition:transform .38s cubic-bezier(.34,1.3,.5,1),width .3s ease,height .3s ease,border-radius .3s ease,opacity .2s}
+.side-mini .nav-bulle{border-radius:8px 8px 14px 14px}
+.nav-bulle.on{opacity:1}
+/* Menu des paramètres : « Paramètres » en tête (retour au menu), puis les sections */
+.nav .nav-back{margin-bottom:6px;padding-block:8px;border-bottom:1px solid var(--side-line);border-radius:var(--r-sm) var(--r-sm) 0 0;color:#FFFFFF;font-weight:700}
+.nav .nav-back .ic{opacity:1}
+.nav.nav-in button>*{animation:navIn .24s ease-out}
+.nav.nav-back-in button>*,.nav.nav-back-in .nav-sec{animation:navBackIn .24s ease-out}
+@keyframes navIn{from{opacity:0;transform:translateX(14px)}}
+@keyframes navBackIn{from{opacity:0;transform:translateX(-14px)}}
+@media (prefers-reduced-motion: reduce){.nav.nav-in button>*,.nav.nav-back-in button>*,.nav.nav-back-in .nav-sec{animation:none}}
+.nav-bulle.still{transition:none}
+@media (prefers-reduced-motion: reduce){.nav-bulle{transition:opacity .2s}}
+.person{border-top:1px solid var(--side-line);display:flex;align-items:center;gap:10px;padding:10px 4px 12px;font-size:.75rem;color:var(--side-ink)}
+.person b{display:block;font-size:.8125rem}
+.person small{display:block;color:var(--side-muted);margin-top:2px;font-size:.75rem}
+.content{min-width:0;padding:0 clamp(12px,1.8vw,24px) 40px;display:flex;flex-direction:column;gap:12px}
+#main{display:flex;flex-direction:column;gap:14px;min-width:0}
+#main:focus{outline:none}
+/* « Aller au contenu » : invisible, il paraît au premier Tab (clavier, lecteur d’écran) et saute le menu */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:8px 14px;border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow-sm);text-decoration:none}
+.skip:focus{top:12px}
+/* Pied de page : le nom de l’école et ses coordonnées, discrets, en bas du contenu */
+.site-foot{margin-top:auto;padding-top:18px;color:var(--muted);font-size:.75rem;display:flex;flex-wrap:wrap;gap:4px 14px}
+.site-foot:empty{display:none}
+.site-foot a{color:inherit}
+.site-foot a:hover{color:var(--ink)}
+/* Menu rétractable */
+.side-toggle{margin-top:auto;margin-bottom:4px;display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border:0;border-radius:var(--r-sm);background:none;color:var(--side-muted);font-size:.78125rem;text-align:left}
+.nav+.side-toggle{margin-top:auto;padding-top:9px}
+.side-toggle:hover{background:var(--side-hover);color:#FFFFFF}
+.side-toggle .ic{transition:transform .2s}
+.side-mini .sidebar{padding:0 8px}
+.side-mini .brand{justify-content:center;padding-inline:0}
+.side-mini .brand-t,.side-mini .ws-label,.side-mini .person>div,.side-mini .nav-sec{display:none}
+.side-mini .nav button,.side-mini .side-toggle{justify-content:center;padding-inline:0;position:relative}
+.side-mini .nav button{padding-block:9px}
+.side-mini .nav button>span,.side-mini .side-toggle>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.side-mini .side-toggle .ic{transform:rotate(180deg)}
+.side-mini .person{justify-content:center;padding-inline:0}
+@media (prefers-reduced-motion: reduce){.side-toggle .ic{transition:none}}
+/* Bandeau et profils */
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);padding:8px 10px 8px 14px;box-shadow:var(--shadow-sm)}
+.banner strong{display:block;font-size:.84375rem;color:var(--ink)}
+.banner p{margin:1px 0 0;color:var(--muted);font-size:.78125rem}
+.banner>div:first-child{min-width:0;flex:1 1 280px}
+.roles{display:inline-flex;gap:3px;padding:3px;background:var(--role-bg);border-radius:10px}
+.roles button{border:0;background:none;padding:5px 12px;border-radius:var(--r-sm);font-weight:600;font-size:.8125rem;color:var(--muted)}
+.roles button:hover{color:var(--ink)}
+.roles button[aria-pressed="true"]{background:var(--role);color:#FFFFFF;box-shadow:var(--shadow-sm)}
+/* Bandeau de démonstration (profils + données d’exemple) : se replie, le choix est retenu */
+.demo{display:grid;grid-template-rows:1fr;transition:grid-template-rows .26s ease,opacity .2s ease,margin .26s ease}
+.demo-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:1px 1px 3px}
+.demo.is-hidden{grid-template-rows:0fr;opacity:0;margin-bottom:-12px;visibility:hidden;transition:grid-template-rows .26s ease,opacity .2s ease,margin .26s ease,visibility 0s .26s}
+.demo.is-hidden .demo-in{padding:0}
+.demo-hide{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);font-size:.78125rem;font-weight:600;flex:none}
+.demo-hide:hover{color:var(--ink);border-color:var(--line-strong);background:var(--surface-2)}
+.head-side{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 10px}
+.demo-show{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:600}
+.demo-show:hover{color:var(--ink);border-color:var(--line-strong)}
+.demo-hide .ic,.demo-show .ic{width:15px;height:15px}
+@media (prefers-reduced-motion: reduce){.demo,.demo.is-hidden{transition:none}}
+.notices{display:flex;flex-direction:column;gap:8px}
+.notices:empty{display:none}
+.notice{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-size:.8125rem;box-shadow:var(--shadow-sm)}
+.notice.warn{border-color:#F1D39C;background:#FFF8EA}
+.notice p{margin:0;flex:1 1 280px;min-width:0}
+.notice ul{margin:4px 0 0;padding-left:18px;flex-basis:100%}
+/* Barre de titre : bande blanche en haut du contenu, titre à gauche, cloche et actions à droite */
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 calc(-1 * clamp(12px,1.8vw,24px));padding:10px clamp(12px,1.8vw,24px);background:var(--surface);border-bottom:1px solid var(--line);min-height:54px}
+.page-heading h1{margin:0;font-size:1.625rem;font-weight:700;letter-spacing:.005em;line-height:1.2;color:var(--ink);text-wrap:balance}
+.page-heading p{margin:1px 0 0;color:var(--muted);font-size:.78125rem}
+/* Titre (ou onglets), barre de la page, cloche : une ligne si tout y entre ; sinon libellés courts (hd-short) ;
+   sinon la barre de la page passe sur une deuxième ligne (hd-two). fitHeading choisit. */
+.ph-t{min-width:0}
+.ph-row{display:flex;align-items:center;gap:6px 14px;flex-wrap:nowrap}
+.pg-tabs button{padding:5px 11px}
+/* Entrée qui réunit plusieurs pages : le titre, puis ses onglets. Sur téléphone, les onglets servent de titre (il reste pour les lecteurs d’écran) */
+.has-tabs .ph-row h1{white-space:nowrap}
+@media (max-width:760px){.has-tabs .ph-row h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.ph-tools{flex:1 1 auto;min-width:0}
+.ph-tools:empty{display:none}
+.page-heading.with-tools{flex-wrap:nowrap;gap:8px 14px}
+.with-tools .ph-t,.with-tools .head-side{flex:none}
+.ph-tools>.ctl,.ph-tools>.toolbar{flex-wrap:nowrap;gap:8px;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.ph-tools>.ctl>*:not(.grow),.ph-tools>.toolbar>*:not(.grow){flex:none}
+.ph-tools .seg.sm button{padding:5px 11px}
+.ph-tools .wk-range,.ph-tools .summary{white-space:nowrap}
+.ph-tools .summary{font-size:.8125rem}
+.ph-tools .summary b{font-size:.875rem}
+.vm-seg button{display:inline-grid;place-items:center;padding:5px 8px}
+.vm-seg .ic{width:16px;height:16px}
+.hd-short .t-long,.hd-short .ds-t{display:none}
+.hd-short .t-short{display:inline}
+.hd-short .demo-show{padding:0 9px}
+.hd-short .ph-tools .search{width:170px}
+.page-heading.hd-two{flex-wrap:wrap}
+.hd-two .ph-t{flex:1 1 auto}
+.hd-two .ph-tools{order:3;flex-basis:100%}
+.hd-two .ph-tools>.ctl,.hd-two .ph-tools>.toolbar{flex-wrap:wrap}
+/* sur deux lignes, la barre de la page peut aussi se replier (onglets, résumés, recherche) pour ne jamais dépasser */
+.hd-two .ph-tools>.toolbar>*:not(.grow){flex:0 1 auto;min-width:0}
+.hd-two .ph-tools .summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Pastilles du menu : nombre de choses à faire, alerte */
+.nav-n{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r);background:var(--accent);color:#FFFFFF;font-size:.75rem;font-weight:700;font-style:normal;display:grid;place-items:center;flex:none}
+.nav button[aria-current="page"] .nav-n{display:none}
+.side-mini .nav-n{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;font-size:.75rem}
+/* Menus latéraux à sections (Paramètres, Stock, Compta) : une pastille d’alerte */
+.nav-todo.bad{background:var(--accent);color:#FFFFFF}
+.nav button[aria-current="page"] .nav-todo.bad{background:#FFFFFF;color:var(--accent)}
+/* Cloche et notifications */
+.bell{position:relative;width:34px;height:34px;border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 1px 2px rgba(14,26,43,.05);background:var(--surface);display:inline-grid;place-items:center;color:var(--ink-2);flex:none}
+.bell:hover{background:var(--surface-2);color:var(--ink)}
+.bell .ic{width:17px;height:17px}
+.bell-n{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--bad);color:#FFFFFF;font-size:.75rem;font-weight:700;font-style:normal;line-height:17px;text-align:center}
+.nf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nf-row{display:flex;flex-direction:column;gap:6px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.nf-row:hover{background:var(--surface-2)}
+.nf-row.new{border-color:var(--role);box-shadow:inset 3px 0 0 var(--role)}
+.nf-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nf-h small{font-size:.78125rem;color:var(--muted);white-space:nowrap}
+.nf-tx{font-size:.90625rem;line-height:1.4}
+/* Écran moyen : le menu passe en haut de la page */
+@media (max-width:900px){
+  /* le menu garde sa hauteur ; une page courte ne l’étire pas, le contenu prend le reste */
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .sidebar{position:relative;height:auto;padding:0 16px 12px}
+  .brand{padding:16px 120px 12px 0}
+  .ws-label,.person{display:none}
+  .side-toggle{position:absolute;top:16px;right:16px;width:auto;margin:0;padding:8px 10px;border:1px solid var(--side-line)}
+  .side-toggle .ic{transform:rotate(90deg)}
+  .app.side-mini{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .side-mini .sidebar{padding:0 16px 4px}
+  .side-mini .brand{justify-content:flex-start;padding:16px 0 12px}
+  .side-mini .brand-t{display:block}
+  .side-mini .nav{display:none}
+  .side-mini .side-toggle{position:absolute;padding:8px 10px}
+  .side-mini .side-toggle>span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .side-mini .side-toggle .ic{transform:rotate(-90deg)}
+  .sidebar .side-toggle.side-out{right:16px;padding:8px 10px}
+  .sidebar .side-toggle.side-out>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sidebar .side-out .ic,.side-mini .sidebar .side-out .ic{transform:none}
+  .sidebar:has(.side-out:not([hidden])) #side-toggle{right:64px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .nav button{width:auto;padding:8px 12px;font-size:.875rem}
+  .nav button[aria-current="page"]::after{display:none}
+}
+@media (max-width:520px){.sidebar #side-toggle>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sidebar #side-toggle{padding:8px 10px}}
+@media (max-width:760px){
+  /* Barre de titre plus basse et blocs plus serrés : l’horaire arrive plus vite */
+  .page-heading{min-height:0;padding-top:12px;padding-bottom:12px}
+  .page-heading h1{font-size:1.25rem}
+  .content{gap:14px}
+  .roles{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+  .roles button{padding:9px 4px}
+  /* Bandeau de démo et avis des données d’exemple compacts : l’horaire arrive dans le premier écran.
+     Le texte d’explication tient sur une ligne (le lien « Réinitialiser la démo » passe devant) ; il reste lu par les lecteurs d’écran. */
+  .banner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;padding:7px 10px}
+  .banner #banner-text{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .banner #banner-text strong{flex:none}
+  .banner #banner-text p{display:flex;flex-direction:column;min-width:0;max-height:1.45em;overflow:hidden;line-height:1.45}
+  .banner #banner-text p .link{order:-1;align-self:flex-start;white-space:nowrap}
+  .banner .roles{grid-column:1 / -1;grid-row:2}
+  .banner .roles button{padding:6px 4px}
+  .demo-hide{min-height:30px;padding:0 9px}
+  #notices .notice:not(.warn){padding:6px 10px;gap:4px 10px}
+  #notices .notice:not(.warn) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex-basis:100%}
+  #notices .notice:not(.warn) .row{margin:0}
+}

@@ -1,0 +1,11 @@
+/* Impression : à l’écran, la fenêtre « Imprimer » ; sur papier, seule la feuille préparée paraît (son style est dans src/js/19-impression.js) */
+#print-root{display:none}
+@media print{body.printing{background:#fff}body.printing>*:not(#print-root){display:none!important}body.printing>#print-root{display:block}}
+.pr-btns{display:flex;flex-direction:column;gap:8px}
+.btn.pr-b{justify-content:flex-start;gap:12px;width:100%;min-height:52px;height:auto;padding:8px 14px;text-align:left;white-space:normal}
+.pr-b>span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.pr-b small{font-size:.8125rem;font-weight:400;color:var(--muted)}
+.pr-b.primary small{color:inherit}
+.pr-wrow{display:flex;align-items:flex-end;gap:8px}
+.pr-wrow .field{flex:1;min-width:0}
+.pr-wrow .icon-btn{flex:none;width:44px;height:44px}

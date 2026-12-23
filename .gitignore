@@ -1,0 +1,5 @@
+node_modules/
+tests/out*.html
+tests/test*.html
+tests/options/
+tests/prof-*/

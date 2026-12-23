@@ -1,0 +1,135 @@
+/* Paramètres : les sections sont dans le menu de gauche (voir 02-coquille.css), une section à la fois, chacune avec son bouton Enregistrer */
+.ps-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ps-form{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ps-top{display:flex;flex-direction:column;gap:2px}
+.ps-top .help{margin:0}
+.ps-h{margin:0;font-size:1.0625rem;font-weight:700;color:var(--ink)}
+/* les cartes d’une section se placent côte à côte et s’étirent pour remplir chaque rangée */
+.ps-cards{display:flex;flex-wrap:wrap;gap:12px}
+.ps-card{flex:1 1 360px;display:flex;flex-direction:column;gap:10px;min-width:0;margin:0}
+.ps-card h3{margin:0;font-size:.875rem;font-weight:700;color:var(--ink)}
+.ps-card .help{margin:0}
+.ps-wide{flex-basis:100%}
+.ps-wide .ps-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px}
+/* la barre Enregistrer reste au bas de l’écran, sous toute la page : le formulaire ne fait pas de boîte, sa barre passe donc après
+   les panneaux qui le suivent (Programme, Locaux…) et colle au bas tant que la page défile */
+.ps-body>.ps-form{display:contents}
+.ps-body>.ps-form>.ps-save{order:1}
+.ps-save{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:0 -4px 14px rgba(15,23,42,.06)}
+.ps-save .help{margin:0 0 0 auto}
+.ps-etat{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:.8125rem;font-weight:600;color:var(--muted)}
+.ps-etat:not(:empty)::before{content:"";flex:none;width:9px;height:9px;border:2px solid currentColor;border-radius:50%}
+.ps-autres{font-size:.8125rem;color:var(--muted)}
+.ps-save.reste{border-color:var(--warn)}
+.ps-save.reste .ps-etat{color:var(--warn)}
+.ps-save.reste .ps-etat::before{background:currentColor}
+/* la section ouverte, à côté du titre ; le titre de la section reste pour les lecteurs d’écran (et sur téléphone, où ph-sec est caché) */
+.ph-sec{min-width:0;font-family:var(--fh);font-size:1.25rem;font-weight:600;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-sec::before{content:"›";margin-right:12px;color:var(--line-strong)}
+@media (min-width:761px){.ps-body>.ps-form>.ps-top>.ps-h,.ps-body>.ps-top:not(.ps-zone)>.ps-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* menu des sections : trois titres de groupe, lignes un peu plus serrées pour garder le bas du menu à l’écran */
+@media (min-width:761px){.nav:has(#ps-ecole) .nav-sec{padding:7px 10px 1px}.nav:has(#ps-ecole) button:not(.nav-back){padding-block:4px;min-height:0}}
+/* Données : les actions qui changent ou effacent des données, à part des exportations */
+.ps-zone{margin-top:14px;padding-top:16px;border-top:1px solid var(--line-strong)}
+.ps-risque{border-color:#EBB7BC}
+.ps-suite{margin:0;font-size:.8125rem;color:var(--ink-2)}
+.ps-suite b{color:var(--bad)}
+.ps-chk{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer}
+.ps-chk:hover{border-color:var(--line-strong)}
+.ps-chk input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--accent)}
+.ps-chk b{display:block;font-size:.84375rem;color:var(--ink)}
+.ps-chk small{display:block;margin-top:1px;font-size:.78125rem;color:var(--muted)}
+.ps-list{display:flex;flex-direction:column;gap:8px}
+.ps-times{display:grid;grid-template-columns:110px repeat(2,minmax(0,160px));gap:8px 12px;align-items:end}
+.ps-tl{padding-bottom:10px;font-size:.84375rem;font-weight:600;color:var(--ink)}
+.ps-colors{display:flex;flex-wrap:wrap;gap:8px}
+.ps-color{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.8125rem;font-weight:600;cursor:pointer}
+.ps-color input{position:absolute;width:1px;height:1px;opacity:0}
+.ps-color input[type=color]{position:static;width:30px;height:22px;opacity:1;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
+.ps-color:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ps-color:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.ps-sw{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.ps-exp{display:flex;flex-direction:column}
+.ps-exp>div{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t b" "s b";gap:2px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2)}
+.ps-exp>div:first-child{border-top:0;padding-top:0}
+.ps-exp b{grid-area:t;font-size:.875rem}
+.ps-exp small{grid-area:s;font-size:.78125rem;color:var(--muted)}
+.ps-exp .btn{grid-area:b}
+/* grades des élèves : une ligne par grade (nom, couleur) */
+.ps-grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px 18px}
+.ps-grade{display:grid;grid-template-columns:20px minmax(0,1fr) 130px 14px;gap:8px;align-items:center}
+.ps-gi{font-size:.75rem;font-weight:700;color:var(--muted);text-align:right}
+.ps-gs{width:14px;height:14px;border-radius:50%}
+/* entrées du menu : visible ou non, et un autre nom */
+.ps-menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:8px 14px}
+.ps-mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 8px 6px 10px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.ps-mchk{display:flex;align-items:center;gap:8px;font-size:.84375rem;font-weight:600;cursor:pointer;min-width:0}
+.ps-mchk input{flex:none;width:16px;height:16px;accent-color:var(--accent)}
+.ps-mrow:has(input[type=checkbox]:not(:checked)) .ps-mchk span{color:var(--muted);text-decoration:line-through}
+/* clôture de l’année et années archivées */
+.ps-ny{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.ps-close{border-color:#F1D39C;background:#FFFBF2}
+.ps-recap{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.84375rem}
+.ps-alist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ps-arow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-top:1px solid var(--line-2)}
+.ps-arow:first-child{border-top:0;padding-top:0}
+.ps-arow.cur{background:var(--surface-2);margin:0 -10px;padding:10px;border-radius:var(--r-sm)}
+.ps-at{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ps-at b{font-size:.90625rem}
+.ps-at small{font-size:.78125rem;color:var(--muted)}
+.notice.arch{border-color:#1E3A5F;background:#EEF2F8}
+/* Annonces : bandeau en haut des pages */
+.notice.ann{flex-wrap:nowrap;align-items:flex-start;gap:12px;padding:10px 12px;border-left-width:4px}
+.notice.ann.info{border-color:#C9DAF3;border-left-color:#2C5AA0;background:#F3F7FD}
+.notice.ann.warn{border-left-color:#D97706}
+.notice.ann.bad{border-color:#EDB4B8;border-left-color:#B42318;background:#FFF2F3}
+.ann-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFFFFF}
+.notice.ann.info .ann-ic{color:#2C5AA0}.notice.ann.warn .ann-ic{color:#B45309}.notice.ann.bad .ann-ic{color:#B42318}
+.ann-b{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ann-b p{flex:none;margin:0;overflow-wrap:anywhere}
+.ann-b a{color:inherit;text-decoration:underline}
+.ann-t{display:flex;align-items:center;gap:6px;font-size:.875rem}
+.ann-u{padding:1px 7px;border-radius:999px;background:#B42318;color:#FFFFFF;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ann-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.75rem;color:var(--muted)}
+.ann-m .ic{width:12px;height:12px}
+.ann-a{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+.ann-a .btn .ic{width:13px;height:13px}
+.ann-x{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--muted);cursor:pointer}
+.ann-x:hover{background:rgba(15,23,42,.07);color:var(--ink)}
+.ann-more{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border:0;background:none;color:var(--ink-2);font-size:.8125rem;font-weight:600;cursor:pointer}
+.ann-more:hover{color:var(--ink)}
+.notice.ann.flash{animation:annFlash 1.2s ease-out}
+@keyframes annFlash{0%{box-shadow:0 0 0 3px var(--focus)}100%{box-shadow:0 0 0 0 transparent}}
+/* Paramètres > Annonces */
+.an-top{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.an-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.an-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.an-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface)}
+.an-row.n-info{border-left-color:#2C5AA0}.an-row.n-warn{border-left-color:#D97706}.an-row.n-urgent{border-left-color:#B42318}
+.an-row.st-fini,.an-row.st-brouillon{background:var(--surface-2)}
+.an-main{min-width:0;display:flex;flex-direction:column;gap:3px}
+.an-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.an-h b{font-size:.875rem}
+.an-h .chip .ic{width:11px;height:11px}
+.an-x{margin:0;font-size:.8125rem;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.an-meta{font-size:.75rem;color:var(--muted)}
+.an-act{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:520px}
+.an-cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-bottom:8px}
+.an-cls .ps-mchk{padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.an-niv-info .ps-sw{background:#2C5AA0}.an-niv-warn .ps-sw{background:#D97706}.an-niv-urgent .ps-sw{background:#B42318}
+.an-prev{display:flex;flex-direction:column;gap:8px}
+@media (max-width:760px){.notice.ann{flex-wrap:wrap}.ann-ic{display:none}.ann-a{width:100%;justify-content:flex-start}.an-row{grid-template-columns:1fr}.an-act{justify-content:flex-start;max-width:none}}
+@media (max-width:760px){.ps-grade{grid-template-columns:20px minmax(0,1fr) 116px}.ps-gs{display:none}.ps-mrow{grid-template-columns:1fr}.ps-times{grid-template-columns:1fr 1fr}.ps-tl{grid-column:1/-1;padding:0}.ps-exp>div{grid-template-columns:1fr;grid-template-areas:"t" "s" "b"}.ps-exp .btn{justify-self:start;margin-top:6px}}
+/* téléphone : champs et boutons à la taille du doigt, barre Enregistrer sur une ligne */
+@media (max-width:760px){
+.ph-sec{display:none}
+.ps-body :is(input:not([type=checkbox],[type=radio],[type=color]),select,.x){min-height:44px}
+.ps-body .x{min-width:44px}
+.ps-color{min-height:44px}
+.ps-color input[type=color]{width:44px;height:34px}
+.ps-mchk{min-height:44px}
+.ps-save{gap:6px 12px;padding:8px 10px}
+.ps-save :is(.help,.ps-autres){display:none}
+.ps-save{flex-wrap:nowrap}
+.ps-etat{flex:1 1 0}
+}

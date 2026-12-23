@@ -1,0 +1,18 @@
+{
+  "name": "PompierNote",
+  "short_name": "PompierNote",
+  "description": "Horaire, présences, examens et stock de l’Académie des pompiers.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "theme_color": "#0E1A2B",
+  "background_color": "#0E1A2B",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,6 @@
+// Module d’essai : l’élève ne lit que ses témoins
+match /temoin/{id} {
+  allow read: if isStaff() || (role() == 'student' && resource.data.eleve == myRef());
+  allow write: if isAdmin();
+}
+match /temoin-prive/{id} { allow read, write: if isAdmin(); }
